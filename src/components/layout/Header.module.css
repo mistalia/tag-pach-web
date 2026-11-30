@@ -1,0 +1,23 @@
+.root {
+  --ink: #1f2f55;
+  --ink-soft: #46618d;
+  --sky: #d9f3ff;
+  --cyan: #35c6f2;
+  --blue: #4aa3f0;
+  --orange: #ff8a3d;
+  --yellow: #ffd84d;
+  --lime: #c5e84e;
+  --coral: #ee5a4d;
+  --holo-pink: #ff8ae8;
+  --holo-mint: #7ef7dc;
+
+  --holo-foil: linear-gradient(
+    125deg,
+    rgba(53, 198, 242, 0.14) 0%,
+    rgba(255, 216, 77, 0.14) 34%,
+    rgba(255, 138, 232, 0.12) 66%,
+    rgba(126, 247, 220, 0.14) 100%
+  );
+
+  --outline: 3px;
+}
