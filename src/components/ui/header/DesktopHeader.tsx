@@ -7,8 +7,9 @@ import { NAV_ITEMS, SECTIONS } from "@/constants/sections";
 import styles from "./DesktopHeader.module.css";
 import { SOCIAL_LINKS, XIcon, YouTubeIcon } from "./HeaderParts";
 
-type StoneState = {
+type BeamState = {
   x: number;
+  width: number;
   show: boolean;
   instant: boolean;
 };
@@ -17,23 +18,27 @@ type DesktopHeaderProps = {
   activeSection: string;
 };
 
+// リンクの padding (左右 12px) の内側 = 文字の幅にビームを合わせる
+const LINK_PADDING_X = 12;
+
 export function DesktopHeader({ activeSection }: DesktopHeaderProps) {
-  const [stone, setStone] = useState<StoneState>({
+  const [beam, setBeam] = useState<BeamState>({
     x: 0,
+    width: 0,
     show: false,
     instant: false,
   });
 
   const barRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
-  const hasPlacedStone = useRef(false);
+  const hasPlacedBeam = useRef(false);
 
-  const placeStone = useCallback(() => {
+  const placeBeam = useCallback(() => {
     const bar = barRef.current;
     const link = linkRefs.current[activeSection];
 
     if (!bar || !link || link.offsetParent === null) {
-      setStone((prev) =>
+      setBeam((prev) =>
         prev.show ? { ...prev, show: false, instant: false } : prev,
       );
       return;
@@ -41,28 +46,29 @@ export function DesktopHeader({ activeSection }: DesktopHeaderProps) {
 
     const barRect = bar.getBoundingClientRect();
     const linkRect = link.getBoundingClientRect();
-    const x = linkRect.left - barRect.left + linkRect.width / 2;
+    const x = linkRect.left - barRect.left + LINK_PADDING_X;
+    const width = Math.max(linkRect.width - LINK_PADDING_X * 2, 0);
 
-    const instant = !hasPlacedStone.current;
-    hasPlacedStone.current = true;
+    const instant = !hasPlacedBeam.current;
+    hasPlacedBeam.current = true;
 
-    setStone({ x, show: true, instant });
+    setBeam({ x, width, show: true, instant });
   }, [activeSection]);
 
   useEffect(() => {
-    placeStone();
+    placeBeam();
 
     let cancelled = false;
-    window.addEventListener("resize", placeStone);
+    window.addEventListener("resize", placeBeam);
     document.fonts?.ready.then(() => {
-      if (!cancelled) placeStone();
+      if (!cancelled) placeBeam();
     });
 
     return () => {
       cancelled = true;
-      window.removeEventListener("resize", placeStone);
+      window.removeEventListener("resize", placeBeam);
     };
-  }, [placeStone]);
+  }, [placeBeam]);
 
   return (
     <div ref={barRef} className={`${styles.bar} aspect-mobile:hidden`}>
@@ -140,13 +146,13 @@ export function DesktopHeader({ activeSection }: DesktopHeaderProps) {
         </nav>
       </div>
 
-      {/* 現在地の駒 */}
+      {/* 現在地を示すホロビーム (ヘッダー下辺の線の上) */}
       <span
         aria-hidden="true"
-        className={`${styles.stone} ${stone.show ? "" : styles.stoneHidden} ${
-          stone.instant ? styles.stoneInstant : ""
+        className={`${styles.beam} ${beam.show ? "" : styles.beamHidden} ${
+          beam.instant ? styles.beamInstant : ""
         }`}
-        style={{ left: stone.x }}
+        style={{ left: beam.x, width: beam.width }}
       />
     </div>
   );

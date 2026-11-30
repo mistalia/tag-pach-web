@@ -1,3 +1,10 @@
+/* ========================================
+   Desktop Header
+   方針: 囲み(枠・ボタン)を捨てて、文字と「光」だけで見せる
+   - 現在地: ヘッダー下辺の線が、現在のセクション幅だけ発光する(ホロ投影のビーム)
+   - LIVE: 枠なし。赤い tally ランプ + にじむ赤光 + 色収差
+======================================== */
+
 .bar {
   position: relative;
 
@@ -8,189 +15,187 @@
   -webkit-backdrop-filter: blur(10px);
 }
 
-/* ヘッダー下辺の盤の線にうっすら乗るプリズム光 */
-.bar::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--outline) * -1);
-  height: var(--outline);
-
-  pointer-events: none;
-  z-index: 1;
-
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(53, 198, 242, 0.35) 25%,
-    rgba(255, 216, 77, 0.4) 50%,
-    rgba(126, 247, 220, 0.35) 75%,
-    transparent 100%
-  );
-  background-size: 240% 100%;
-  opacity: 0.6;
-  animation: holoSlide 11s linear infinite;
-}
-
-/* 三角旗 (ビジュアルのバンティング) */
-.bar::after {
-  content: "";
-  position: absolute;
-  top: calc(100% + var(--outline));
-  left: 0;
-  right: 0;
-  height: 16px;
-
-  pointer-events: none;
-
-  background-repeat: repeat-x;
-  background-size: 120px 16px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'%3E%3Cg stroke='%231f2f55' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 1h32L20 14z' fill='%23ffd84d'/%3E%3Cpath d='M44 1h32L60 14z' fill='%2335c6f2'/%3E%3Cpath d='M84 1h32L100 14z' fill='%23ff8a3d'/%3E%3C/g%3E%3C/svg%3E");
-}
-
 .content {
   z-index: 1;
 }
 
+/* ---------- Nav links ---------- */
+
 .link {
   position: relative;
-  overflow: hidden;
 
-  padding: 8px 14px;
-  border-radius: 10px;
+  padding: 8px 12px;
 
   color: var(--ink-soft);
+  text-shadow: none;
   transition:
-    background 160ms ease,
-    color 160ms ease;
+    color 160ms ease,
+    text-shadow 200ms ease;
 }
 
-.link::before {
+/* hover: 文字の下に細いホロの線がスッと伸びる (枠・背景なし) */
+.link::after {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--holo-foil);
-  opacity: 0;
-  transition: opacity 200ms ease;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  height: 1.5px;
+
+  background: linear-gradient(
+    90deg,
+    var(--cyan),
+    var(--holo-mint),
+    var(--yellow)
+  );
+  opacity: 0.8;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   pointer-events: none;
 }
 
 .link:hover {
-  background: rgba(53, 198, 242, 0.14);
   color: var(--ink);
+  text-shadow:
+    1px 0 rgba(53, 198, 242, 0.45),
+    -1px 0 rgba(255, 138, 232, 0.35);
 }
 
-.link:hover::before {
-  opacity: 0.65;
+.link:hover::after {
+  transform: scaleX(1);
 }
 
 .linkActive,
 .linkActive:hover {
-  background: transparent;
   color: var(--ink);
 }
 
-.linkActive::before {
-  opacity: 0.35;
+/* 現在地はビームが示すので、個別の下線は出さない */
+.linkActive::after {
+  transform: scaleX(0);
 }
 
-/* 駒: ヘッダー下端の線(盤の線)の上をスライドして現在地に追従する + 控えめなホロ光沢 */
-.stone {
+/* ---------- Active beam ---------- */
+
+.beam {
   position: absolute;
-  top: 100%;
+  bottom: calc(var(--outline) * -1);
   left: 0;
   z-index: 2;
 
-  width: 18px;
-  height: 18px;
-  margin-top: calc(var(--outline) / 2);
+  width: 0;
+  height: var(--outline);
 
-  border: 3px solid #fff;
-  border-radius: 50%;
-  background:
-    linear-gradient(
-      135deg,
-      rgba(126, 247, 220, 0.28),
-      rgba(255, 138, 232, 0.22) 55%,
-      rgba(255, 216, 77, 0.25)
-    ),
-    radial-gradient(circle at 35% 30%, #ffb877, var(--orange) 62%);
-  background-size:
-    200% 200%,
-    100% 100%;
-
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--cyan) 0%,
+    #fff 28%,
+    var(--holo-mint) 50%,
+    var(--yellow) 74%,
+    var(--holo-pink) 100%
+  );
+  background-size: 300% 100%;
   box-shadow:
-    0 0 0 2px var(--ink),
-    0 3px 0 2px var(--ink);
+    0 0 8px 1px rgba(53, 198, 242, 0.7),
+    0 0 20px 3px rgba(126, 247, 220, 0.35);
 
-  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
   transition:
-    left 460ms cubic-bezier(0.3, 1.4, 0.5, 1),
-    transform 260ms ease;
-
-  animation: holoShift 7s ease-in-out infinite;
-
+    left 460ms cubic-bezier(0.3, 1.2, 0.5, 1),
+    width 360ms cubic-bezier(0.3, 1, 0.5, 1),
+    opacity 200ms ease;
+  animation: beamFlow 6s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
-.stoneHidden {
-  transform: translate(-50%, -50%) scale(0);
+/* ビームから文字へ向かって立ち上がる投影光 */
+.beam::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  bottom: 100%;
+  height: 24px;
+
+  background: linear-gradient(
+    to top,
+    rgba(53, 198, 242, 0.3),
+    rgba(126, 247, 220, 0.1) 55%,
+    transparent
+  );
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
 }
 
-.stoneInstant {
-  transition: transform 260ms ease;
+.beamHidden {
+  opacity: 0;
 }
+
+.beamInstant {
+  transition: opacity 200ms ease;
+}
+
+/* ---------- LIVE (tally ランプ) ---------- */
 
 .livePill {
   position: relative;
-  overflow: hidden;
+  isolation: isolate;
 
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 
-  margin-left: 12px;
-  padding: 6px 14px 6px 12px;
+  margin-left: 18px;
+  padding: 4px 6px 4px 4px;
 
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--coral);
-  box-shadow: 2px 2px 0 var(--ink);
-
-  color: #fff;
+  color: #e8302a;
   font-family: var(--font-game, sans-serif);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
+
+  /* 赤い光源が紙面に滲み、文字の縁だけ色収差でずれる */
+  text-shadow:
+    0 0 6px rgba(255, 50, 40, 0.55),
+    1px 0 rgba(0, 200, 255, 0.45),
+    -1px 0 rgba(255, 60, 200, 0.35);
+
+  animation: liveFlicker 6s steps(1, end) infinite;
 }
 
+/* 背後に広がる赤いハロー */
 .livePill::before {
   content: "";
   position: absolute;
-  top: -40%;
-  left: -75%;
-  width: 45%;
-  height: 180%;
+  inset: -12px -16px;
+  z-index: -1;
 
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.28) 50%,
-    transparent
+  background: radial-gradient(
+    ellipse at 24% 50%,
+    rgba(255, 50, 40, 0.4) 0%,
+    rgba(255, 50, 40, 0.14) 42%,
+    transparent 72%
   );
-  transform: skewX(-24deg);
-  animation: holoSweep 7.5s ease-in-out infinite;
+  filter: blur(6px);
+
+  animation: liveBreath 2.6s ease-in-out infinite;
   pointer-events: none;
 }
 
 .liveDot {
   position: relative;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #fff;
+
+  background: radial-gradient(circle at 35% 30%, #ffb0a2, #ff2d20 55%, #c4150f);
+  box-shadow:
+    0 0 0 2px rgba(255, 60, 50, 0.22),
+    0 0 8px 2px rgba(255, 50, 40, 0.85),
+    0 0 20px 6px rgba(255, 40, 30, 0.35);
+
+  animation: liveBreath 2.6s ease-in-out infinite;
 }
 
 .liveDot::after {
@@ -198,72 +203,59 @@
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 1.5px solid #fff;
-  animation: livePulse 1.8s ease-out infinite;
+  border: 1.5px solid rgba(255, 60, 50, 0.9);
+  animation: livePulse 2.2s ease-out infinite;
 }
 
-/* Desktop SNS ステッカーボタン群 */
+/* ---------- SNS (枠なし・アイコンのみ) ---------- */
+
 .socialGroup {
+  position: relative;
+
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-left: 10px;
+  gap: 2px;
+
+  margin-left: 16px;
+  padding-left: 16px;
+}
+
+/* nav / SNS を分ける細い縦線 (ここは情報として意味のある区切り) */
+.socialGroup::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1.5px;
+  height: 20px;
+  margin-top: -10px;
+  background: var(--ink-soft);
+  opacity: 0.35;
 }
 
 .socialLink {
-  position: relative;
-  overflow: hidden;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
 
-  color: var(--ink);
-  background: #fff;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  box-shadow: 2px 2px 0 var(--ink);
-
+  color: var(--ink-soft);
   transition:
-    transform 120ms ease,
-    box-shadow 120ms ease,
-    color 160ms ease;
-}
-
-.socialLink::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--holo-foil);
-  opacity: 0;
-  transition: opacity 200ms ease;
-  pointer-events: none;
+    color 160ms ease,
+    filter 200ms ease;
 }
 
 .socialLink:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-.socialLink:hover::before {
-  opacity: 0.8;
-}
-
-.socialLinkX:hover {
-  box-shadow: 3px 3px 0 var(--cyan);
+  color: var(--ink);
+  filter: drop-shadow(1px 0 rgba(53, 198, 242, 0.75))
+    drop-shadow(-1px 0 rgba(255, 138, 232, 0.6));
 }
 
 .socialLinkYouTube:hover {
   color: var(--coral);
-  box-shadow: 3px 3px 0 var(--yellow);
-}
-
-.socialLink:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .socialLink:focus-visible {
@@ -272,10 +264,19 @@
 }
 
 .socialIcon {
-  position: relative;
-  z-index: 1;
-  width: 15px;
-  height: 15px;
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes beamFlow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes livePulse {
@@ -285,45 +286,33 @@
   }
   100% {
     opacity: 0;
-    transform: scale(2.2);
+    transform: scale(2.4);
   }
 }
 
-@keyframes holoShift {
+@keyframes liveBreath {
   0%,
   100% {
-    background-position:
-      0% 50%,
-      0 0;
-  }
-  50% {
-    background-position:
-      100% 50%,
-      0 0;
-  }
-}
-
-@keyframes holoSweep {
-  0%,
-  78% {
-    left: -75%;
-    opacity: 0;
-  }
-  84% {
     opacity: 1;
   }
-  100% {
-    left: 135%;
-    opacity: 0;
+  50% {
+    opacity: 0.72;
   }
 }
 
-@keyframes holoSlide {
-  0% {
-    background-position: 0% 50%;
-  }
+/* 本物のライブランプっぽい、ごくまれな明滅 */
+@keyframes liveFlicker {
+  0%,
+  86%,
+  90%,
   100% {
-    background-position: 240% 50%;
+    opacity: 1;
+  }
+  88% {
+    opacity: 0.82;
+  }
+  92% {
+    opacity: 0.9;
   }
 }
 
@@ -336,13 +325,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .link,
-  .link::before,
-  .stone,
-  .socialLink,
-  .socialLink::before,
+  .link::after,
+  .beam,
+  .livePill,
   .livePill::before,
-  .bar::before,
-  .liveDot::after {
+  .liveDot,
+  .liveDot::after,
+  .socialLink {
     animation: none !important;
     transition: none !important;
   }

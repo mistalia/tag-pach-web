@@ -129,7 +129,7 @@
   overscroll-behavior: contain;
 
   color: var(--ink);
-  background: linear-gradient(180deg, #dff5ff 0%, #a9defa 55%, #7cc3f3 100%);
+  background: linear-gradient(180deg, #e5f7ff 0%, #bce5fa 58%, #90cef2 100%);
 
   border-left: var(--outline) solid var(--ink);
 
@@ -151,12 +151,12 @@
   inset: 0;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.12) 0px,
-    rgba(255, 255, 255, 0.12) 1px,
+    rgba(255, 255, 255, 0.1) 0px,
+    rgba(255, 255, 255, 0.1) 1px,
     transparent 1px,
     transparent 6px
   );
-  opacity: 0.45;
+  opacity: 0.35;
 }
 
 .headerCityscape {
@@ -169,8 +169,9 @@
   width: 170%;
   height: 240px;
 
-  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent 100%);
-  mask-image: linear-gradient(to top, #000 55%, transparent 100%);
+  opacity: 0.65;
+  -webkit-mask-image: linear-gradient(to top, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 50%, transparent 100%);
 }
 
 .headerFloor {
@@ -182,10 +183,10 @@
   height: 42%;
 
   background-image:
-    linear-gradient(var(--lime) 2px, transparent 2px),
-    linear-gradient(90deg, var(--lime) 2px, transparent 2px),
-    linear-gradient(rgba(53, 198, 242, 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(53, 198, 242, 0.22) 1px, transparent 1px);
+    linear-gradient(rgba(163, 230, 53, 0.45) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(163, 230, 53, 0.45) 1.5px, transparent 1.5px),
+    linear-gradient(rgba(53, 198, 242, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53, 198, 242, 0.16) 1px, transparent 1px);
   background-size:
     52px 52px,
     52px 52px,
@@ -195,7 +196,7 @@
   transform: perspective(260px) rotateX(58deg);
   transform-origin: 50% 100%;
 
-  opacity: 0.85;
+  opacity: 0.7;
 
   -webkit-mask-image: linear-gradient(to top, #000 25%, transparent);
   mask-image: linear-gradient(to top, #000 25%, transparent);
@@ -306,16 +307,16 @@
 
 /* ========================================
    Navigation
+   枠・縦線・丸ドットを廃止。
+   現在地 = ホログラムの再生マーク(▶)が灯り、ラベルが光る
 ======================================== */
 
 .headerNavigation {
-  margin-top: 28px;
+  margin-top: 24px;
   padding-right: 20px;
 }
 
 .headerNav {
-  position: relative;
-
   display: flex;
   flex-direction: column;
 
@@ -324,16 +325,8 @@
   list-style: none;
 }
 
-.headerNav::before {
-  content: "";
-  position: absolute;
-  top: 32px;
-  bottom: 32px;
-  left: 25px;
-  width: 4px;
-  border-radius: 2px;
-  background: var(--ink);
-  opacity: 0.85;
+.headerNav li + li {
+  border-top: 1px solid rgba(31, 47, 85, 0.12);
 }
 
 .headerLink {
@@ -342,16 +335,19 @@
   display: flex;
   align-items: center;
 
-  min-height: 64px;
-  padding: 0 0 0 58px;
+  min-height: 62px;
+  padding: 0 0 0 42px;
 
-  color: var(--ink);
+  color: rgba(31, 47, 85, 0.68);
   text-decoration: none;
 
-  font-family: var(--font-game, sans-serif);
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-family:
+    var(--font-rounded, "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+
+  transition: color 160ms ease;
 
   animation: itemIn 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(140ms + var(--i, 0) * 55ms);
@@ -365,108 +361,123 @@
 
 .headerLinkLabel {
   position: relative;
-  overflow: hidden;
 
   display: inline-flex;
   align-items: center;
 
   min-width: 0;
-  padding: 9px 16px;
-
-  border: 2.5px solid transparent;
-  border-radius: 12px;
+  padding: 6px 0;
 
   transition:
-    background 160ms ease,
-    transform 120ms ease;
+    transform 160ms ease,
+    text-shadow 180ms ease;
+}
+
+.headerLink:hover {
+  color: var(--ink);
 }
 
 .headerLink:hover .headerLinkLabel {
-  background: rgba(255, 255, 255, 0.55);
+  transform: translateX(4px);
 }
+
+/* --- ホログラム再生マーク --- */
 
 .headerMarker {
   position: absolute;
   top: 50%;
-  left: 21px;
+  left: 14px;
 
-  width: 12px;
-  height: 12px;
-  margin-top: -6px;
+  width: 16px;
+  height: 18px;
+  margin-top: -9px;
 
-  border: 2.5px solid var(--ink);
-  border-radius: 50%;
-  background: #fff;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 180ms ease,
+    transform 220ms ease;
+  pointer-events: none;
+}
+
+/* 再生三角 */
+.headerMarker::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+  background: linear-gradient(
+    180deg,
+    #fff 0%,
+    var(--cyan) 55%,
+    var(--holo-mint) 100%
+  );
+  background-size: 100% 180%;
+}
+
+/* 左側の縦線 */
+.headerMarker::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: -5px;
+  width: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #fff 0%,
+    var(--cyan) 65%,
+    var(--holo-mint) 100%
+  );
+  opacity: 0.9;
+}
+
+.headerLink:hover .headerMarker {
+  opacity: 0.45;
+  transform: translateX(0);
+}
+
+/* --- 現在地 --- */
+
+.headerLinkActive,
+.headerLinkActive:hover {
+  color: var(--orange);
 }
 
 .headerLinkActive .headerLinkLabel,
 .headerLinkActive:hover .headerLinkLabel {
-  background: var(--holo-foil), #fff;
-  background-size:
-    220% 220%,
-    100% 100%;
-  border-color: var(--ink);
-  box-shadow: 3px 3px 0 var(--orange);
-  animation: holoShift 8s ease-in-out infinite;
+  transform: none;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.95),
+    0 0 16px rgba(53, 198, 242, 0.55);
 }
 
-.headerLinkActive .headerLinkLabel::after {
-  content: "";
-  position: absolute;
-  top: -40%;
-  left: -75%;
-  width: 45%;
-  height: 180%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.35),
-    transparent
-  );
-  transform: skewX(-24deg);
-  animation: holoSweep 8s ease-in-out infinite;
-  pointer-events: none;
+.headerLinkActive .headerMarker,
+.headerLinkActive:hover .headerMarker {
+  opacity: 1;
+  transform: translateX(0);
+  filter: drop-shadow(0 0 6px rgba(53, 198, 242, 0.8));
+  animation: markerIn 380ms cubic-bezier(0.2, 0.8, 0.2, 1) 360ms both;
 }
 
-.headerLinkActive .headerMarker {
-  left: 17px;
-
-  width: 20px;
-  height: 20px;
-  margin-top: -10px;
-
-  border: 3px solid #fff;
-  background:
-    linear-gradient(
-      135deg,
-      rgba(126, 247, 220, 0.28),
-      rgba(255, 138, 232, 0.22) 55%,
-      rgba(255, 216, 77, 0.25)
-    ),
-    radial-gradient(circle at 35% 30%, #ffb877, var(--orange) 62%);
-  background-size:
-    200% 200%,
-    100% 100%;
-  box-shadow:
-    0 0 0 2px var(--ink),
-    0 3px 0 2px var(--ink);
-
-  animation:
-    stoneDrop 520ms cubic-bezier(0.3, 1.3, 0.5, 1) 380ms both,
-    holoShift 7s ease-in-out 900ms infinite;
+.headerLinkActive .headerMarker::before {
+  animation: holoShift 6s ease-in-out infinite;
 }
 
 /* ========================================
-   Mobile Socials
+   Mobile Socials (枠なし)
 ======================================== */
 
 .headerSocials {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0;
 
-  margin-top: 20px;
-  padding-right: 20px;
+  margin-top: 8px;
+  padding: 14px 20px 0 14px;
+  border-top: 1px solid rgba(31, 47, 85, 0.12);
+  margin-right: 20px;
 
   animation: itemIn 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(140ms + var(--i, 0) * 55ms);
@@ -474,157 +485,159 @@
 
 .headerSocialCard {
   position: relative;
-  overflow: hidden;
 
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
 
   min-height: 44px;
-  padding: 8px 12px;
+  padding: 0 20px 0 0;
 
-  color: var(--ink);
+  color: rgba(31, 47, 85, 0.75);
   text-decoration: none;
-  font-family: var(--font-game, sans-serif);
+  font-family:
+    var(--font-rounded, "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif);
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 
-  background: #fff;
-  border: var(--outline) solid var(--ink);
-  border-radius: 14px;
-  box-shadow: 3px 3px 0 var(--ink);
-
-  transition:
-    transform 120ms ease,
-    box-shadow 120ms ease,
-    color 160ms ease;
+  transition: color 160ms ease;
 }
 
-.headerSocialCard::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--holo-foil);
-  opacity: 0.45;
-  pointer-events: none;
+.headerSocialCard + .headerSocialCard {
+  padding-left: 20px;
+  border-left: 1.5px solid rgba(31, 47, 85, 0.25);
 }
 
-.headerSocialX {
-  box-shadow: 3px 3px 0 var(--cyan);
+.headerSocialCard:hover,
+.headerSocialCard:active {
+  color: var(--ink);
 }
 
-.headerSocialYouTube {
-  box-shadow: 3px 3px 0 var(--yellow);
-}
-
-.headerSocialYouTube:hover {
+.headerSocialYouTube:hover,
+.headerSocialYouTube:active {
   color: var(--coral);
 }
 
-.headerSocialCard:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
+.headerSocialCard:hover .headerSocialIcon {
+  filter: drop-shadow(1px 0 rgba(53, 198, 242, 0.75))
+    drop-shadow(-1px 0 rgba(255, 138, 232, 0.6));
 }
 
 .headerSocialCard:focus-visible {
   outline: 3px solid var(--orange);
   outline-offset: 2px;
+  border-radius: 8px;
 }
 
 .headerSocialIcon {
-  position: relative;
-  z-index: 1;
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
   flex-shrink: 0;
 }
 
-.headerSocialCard span {
-  position: relative;
-  z-index: 1;
-}
-
 /* ========================================
-   Footer
+   Footer (LIVE = 透過ホログラムウィンドウ)
 ======================================== */
 
 .headerFooter {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 
   margin-top: auto;
-  padding: 28px 20px 0 0;
+  padding: 24px 20px 0 0;
 }
 
 .headerLive {
   position: relative;
-  overflow: hidden;
+  isolation: isolate;
 
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 
-  padding: 15px 18px;
+  padding: 8px 14px;
+  border-radius: 999px;
 
-  background: #fff;
-  border: var(--outline) solid var(--ink);
-  border-radius: 16px;
-  box-shadow: 4px 4px 0 var(--coral);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(223, 245, 255, 0.16) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
+/* ウィンドウ上辺の薄いホログラムライン */
 .headerLive::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: var(--holo-foil);
-  opacity: 0.45;
+  left: 14px;
+  right: 14px;
+  top: -1px;
+  height: 1.5px;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan) 25%,
+    var(--orange) 55%,
+    var(--holo-mint) 85%,
+    transparent
+  );
+  opacity: 0.85;
   pointer-events: none;
 }
 
 .headerLiveDot {
   position: relative;
 
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   flex-shrink: 0;
 
   border-radius: 50%;
   background: var(--coral);
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.24);
+
+  animation: liveBreath 2.8s ease-in-out infinite;
 }
 
 .headerLiveDot::after {
   content: "";
   position: absolute;
-  inset: -5px;
+  inset: -4px;
   border-radius: 50%;
-  border: 1.5px solid var(--coral);
-  animation: livePulse 1.8s ease-out infinite;
+  border: 1px solid rgba(255, 107, 107, 0.65);
+  animation: livePulse 2.4s ease-out infinite;
 }
 
 .headerLiveLabel {
-  font-family: var(--font-game, sans-serif);
-  font-size: 16px;
+  font-family:
+    var(--font-rounded, "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif);
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--coral);
+  letter-spacing: 0.14em;
+  color: var(--ink);
 }
 
 .headerLiveStatus {
-  margin-left: auto;
-
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--ink);
+  color: rgba(31, 47, 85, 0.78);
 }
 
 .headerCopyright {
+  padding-left: 14px;
+
   font-size: 11px;
   font-weight: 600;
   color: var(--ink);
-  opacity: 0.8;
+  opacity: 0.75;
 }
 
 /* ========================================
@@ -662,58 +675,46 @@
   }
 }
 
-@keyframes stoneDrop {
-  0% {
+/* 再生マークがスッと灯る */
+@keyframes markerIn {
+  from {
     opacity: 0;
-    transform: translateY(-44px) scale(0.6);
+    transform: translateX(-8px);
   }
-  60% {
+  to {
     opacity: 1;
-    transform: translateY(4px) scale(1.06);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
+    transform: translateX(0);
   }
 }
 
 @keyframes livePulse {
   0% {
-    opacity: 0.8;
-    transform: scale(0.8);
+    opacity: 0.7;
+    transform: scale(0.9);
   }
   100% {
     opacity: 0;
-    transform: scale(2.2);
+    transform: scale(2);
+  }
+}
+
+@keyframes liveBreath {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
   }
 }
 
 @keyframes holoShift {
   0%,
   100% {
-    background-position:
-      0% 50%,
-      0 0;
+    background-position: 0% 0%;
   }
   50% {
-    background-position:
-      100% 50%,
-      0 0;
-  }
-}
-
-@keyframes holoSweep {
-  0%,
-  78% {
-    left: -75%;
-    opacity: 0;
-  }
-  84% {
-    opacity: 1;
-  }
-  100% {
-    left: 135%;
-    opacity: 0;
+    background-position: 0% 100%;
   }
 }
 
@@ -724,13 +725,8 @@
   }
 
   .headerLink {
-    min-height: 60px;
+    min-height: 58px;
     font-size: 18px;
-  }
-
-  .headerNav::before {
-    top: 30px;
-    bottom: 30px;
   }
 }
 
@@ -743,15 +739,16 @@
   .backdrop,
   .headerLink,
   .headerLinkLabel,
-  .headerLinkLabel::after,
   .headerMarker,
-  .headerLive,
-  .headerLive::before,
+  .headerMarker::before,
   .headerSocials,
   .headerSocialCard,
-  .headerSocialCard::before,
+  .headerLive,
+  .headerLive::before,
+  .headerLiveDot,
   .headerLiveDot::after {
     animation: none !important;
     transition: none !important;
   }
 }
+
