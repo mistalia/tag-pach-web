@@ -2,7 +2,6 @@
    Desktop Header
    方針: 囲み(枠・ボタン)を捨てて、文字と「光」だけで見せる
    - 現在地: ヘッダー下辺の線が、現在のセクション幅だけ発光する(ホロ投影のビーム)
-   - LIVE: 枠なし。赤い tally ランプ + にじむ赤光 + 色収差
 ======================================== */
 
 .bar {
@@ -136,77 +135,6 @@
   transition: opacity 200ms ease;
 }
 
-/* ---------- LIVE (tally ランプ) ---------- */
-
-.livePill {
-  position: relative;
-  isolation: isolate;
-
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-
-  margin-left: 18px;
-  padding: 4px 6px 4px 4px;
-
-  color: #e8302a;
-  font-family: var(--font-game, sans-serif);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-
-  /* 赤い光源が紙面に滲み、文字の縁だけ色収差でずれる */
-  text-shadow:
-    0 0 6px rgba(255, 50, 40, 0.55),
-    1px 0 rgba(0, 200, 255, 0.45),
-    -1px 0 rgba(255, 60, 200, 0.35);
-
-  animation: liveFlicker 6s steps(1, end) infinite;
-}
-
-/* 背後に広がる赤いハロー */
-.livePill::before {
-  content: "";
-  position: absolute;
-  inset: -12px -16px;
-  z-index: -1;
-
-  background: radial-gradient(
-    ellipse at 24% 50%,
-    rgba(255, 50, 40, 0.4) 0%,
-    rgba(255, 50, 40, 0.14) 42%,
-    transparent 72%
-  );
-  filter: blur(6px);
-
-  animation: liveBreath 2.6s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.liveDot {
-  position: relative;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-
-  background: radial-gradient(circle at 35% 30%, #ffb0a2, #ff2d20 55%, #c4150f);
-  box-shadow:
-    0 0 0 2px rgba(255, 60, 50, 0.22),
-    0 0 8px 2px rgba(255, 50, 40, 0.85),
-    0 0 20px 6px rgba(255, 40, 30, 0.35);
-
-  animation: liveBreath 2.6s ease-in-out infinite;
-}
-
-.liveDot::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 60, 50, 0.9);
-  animation: livePulse 2.2s ease-out infinite;
-}
-
 /* ---------- SNS (枠なし・アイコンのみ) ---------- */
 
 .socialGroup {
@@ -279,43 +207,6 @@
   }
 }
 
-@keyframes livePulse {
-  0% {
-    opacity: 0.8;
-    transform: scale(0.8);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.4);
-  }
-}
-
-@keyframes liveBreath {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.72;
-  }
-}
-
-/* 本物のライブランプっぽい、ごくまれな明滅 */
-@keyframes liveFlicker {
-  0%,
-  86%,
-  90%,
-  100% {
-    opacity: 1;
-  }
-  88% {
-    opacity: 0.82;
-  }
-  92% {
-    opacity: 0.9;
-  }
-}
-
 @media (max-width: 768px) {
   .bar {
     backdrop-filter: none;
@@ -327,10 +218,6 @@
   .link,
   .link::after,
   .beam,
-  .livePill,
-  .livePill::before,
-  .liveDot,
-  .liveDot::after,
   .socialLink {
     animation: none !important;
     transition: none !important;

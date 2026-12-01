@@ -116,11 +116,6 @@ export function DesktopHeader({ activeSection }: DesktopHeaderProps) {
             );
           })}
 
-          <span className={styles.livePill}>
-            <span aria-hidden="true" className={styles.liveDot} />
-            LIVE
-          </span>
-
           <div className={styles.socialGroup}>
             {SOCIAL_LINKS.map((social) => (
               <a

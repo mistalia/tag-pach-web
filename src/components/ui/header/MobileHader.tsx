@@ -225,12 +225,6 @@ export function MobileHeader({ activeSection }: MobileHeaderProps) {
             </div>
 
             <div className={styles.headerFooter}>
-              <div className={styles.headerLive}>
-                <span aria-hidden="true" className={styles.headerLiveDot} />
-                <span className={styles.headerLiveLabel}>LIVE</span>
-                <span className={styles.headerLiveStatus}>配信中</span>
-              </div>
-
               <span className={styles.headerCopyright}>
                 © MISTALIA / TAG PACH
               </span>
