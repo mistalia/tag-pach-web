@@ -4,13 +4,10 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { Cityscape } from "@/components/effects/Cityscape";
 import { NAV_ITEMS, SECTIONS } from "@/constants/sections";
-import {
-  HeaderCityscape,
-  SOCIAL_LINKS,
-  XIcon,
-  YouTubeIcon,
-} from "./HeaderParts";
+import { SOCIAL_LINKS } from "@/constants/socialLinks";
+import { XIcon, YouTubeIcon } from "./HeaderParts";
 import styles from "./MobileHeader.module.css";
 
 const MOBILE_NAVIGATION_ID = "mobile-navigation";
@@ -126,11 +123,24 @@ export function MobileHeader({ activeSection }: MobileHeaderProps) {
             aria-modal="true"
             aria-labelledby={MOBILE_NAVIGATION_TITLE_ID}
           >
+            {/* Background */}
             <div aria-hidden="true" className={styles.headerBg}>
-              <HeaderCityscape className={styles.headerCityscape} />
+              <Cityscape
+                width="200%"
+                height="240px"
+                count={1}
+                opacity={0.65}
+                primaryColor="rgba(74, 163, 240, 0.24)"
+                secondaryColor="rgba(53, 198, 242, 0.34)"
+                windowColor="rgba(255, 255, 255, 0.35)"
+                placement="bottom"
+                className={styles.headerCityscape}
+              />
+
               <div className={styles.headerFloor} />
             </div>
 
+            {/* Header */}
             <div className={styles.headerHeader}>
               <a
                 href={`#${SECTIONS.HERO}`}
@@ -163,6 +173,7 @@ export function MobileHeader({ activeSection }: MobileHeaderProps) {
               メニュー
             </h2>
 
+            {/* Navigation */}
             <nav
               aria-label="メインナビゲーション"
               className={styles.headerNavigation}
@@ -186,6 +197,7 @@ export function MobileHeader({ activeSection }: MobileHeaderProps) {
                           aria-hidden="true"
                           className={styles.headerMarker}
                         />
+
                         <span className={styles.headerLinkLabel}>
                           {item.label}
                         </span>
@@ -196,6 +208,7 @@ export function MobileHeader({ activeSection }: MobileHeaderProps) {
               </ul>
             </nav>
 
+            {/* Social Links */}
             <div
               className={styles.headerSocials}
               style={{ "--i": NAV_ITEMS.length } as CSSProperties}
@@ -219,11 +232,13 @@ export function MobileHeader({ activeSection }: MobileHeaderProps) {
                   ) : (
                     <YouTubeIcon className={styles.headerSocialIcon} />
                   )}
+
                   <span>{social.name}</span>
                 </a>
               ))}
             </div>
 
+            {/* Footer */}
             <div className={styles.headerFooter}>
               <span className={styles.headerCopyright}>
                 © MISTALIA / TAG PACH

@@ -1,0 +1,185 @@
+
+/* ========================================
+   Footer
+======================================== */
+
+.footer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  background: linear-gradient(
+    180deg,
+    #f6faff 0%,
+    #e6f3fd 52%,
+    #d4ecfc 100%
+  );
+
+  border-top: 1px solid rgba(86, 115, 150, 0.18);
+  color: #4b6584;
+}
+
+/* ========================================
+   Canvas
+======================================== */
+
+.canvas {
+  /*
+   * 通常セクションのアスペクト比を解除。
+   * 横幅は responsive-canvas の既存定義を維持する。
+   */
+  aspect-ratio: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+
+  align-self: flex-start;
+}
+
+/* ========================================
+   Inner Layout
+======================================== */
+
+.inner {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  padding: 1.5cqw 3cqw 1.2cqw;
+
+  gap: 1.2cqw;
+  text-align: center;
+}
+
+/* ========================================
+   Logos
+======================================== */
+
+.logosRow {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  gap: 7cqw;
+}
+
+.logoLink {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.logoLink:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.titleLogoImage {
+  display: block;
+
+  width: 25cqw;
+  height: auto;
+
+  object-fit: contain;
+}
+
+.teamLogoImage {
+  display: block;
+
+  width: 12cqw;
+  height: auto;
+
+  object-fit: contain;
+}
+
+/* ========================================
+   SNS
+======================================== */
+
+.snsNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 2cqw;
+}
+
+.snsLink {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.5cqw;
+  padding: 0.2cqw;
+
+  color: #365275;
+  font-size: clamp(11px, 1.1cqw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.snsLink:hover,
+.snsLink:focus-visible {
+  transform: translateY(-1px);
+  color: #162944;
+}
+
+.snsIcon {
+  width: 1.5cqw;
+  height: 1.5cqw;
+
+  flex-shrink: 0;
+}
+
+/* ========================================
+   Divider
+======================================== */
+
+.divider {
+  width: 100%;
+  max-width: 45cqw;
+  height: 0.05cqw;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(66, 105, 148, 0.22),
+    transparent
+  );
+}
+
+/* ========================================
+   Meta / Copyright
+======================================== */
+
+.meta {
+  max-width: 60cqw;
+
+  color: #4f6b8c;
+  font-size: clamp(10px, 0.8cqw, 13px);
+  line-height: 1.6;
+}
+
+.meta p + p {
+  margin-top: 0.2cqw;
+}
+
+.copyright {
+  color: #71849b;
+  font-size: clamp(10px, 0.7cqw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}

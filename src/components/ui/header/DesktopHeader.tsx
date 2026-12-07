@@ -4,8 +4,9 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { NAV_ITEMS, SECTIONS } from "@/constants/sections";
+import { SOCIAL_LINKS } from "@/constants/socialLinks";
 import styles from "./DesktopHeader.module.css";
-import { SOCIAL_LINKS, XIcon, YouTubeIcon } from "./HeaderParts";
+import { XIcon, YouTubeIcon } from "./HeaderParts";
 
 type BeamState = {
   x: number;
