@@ -1,0 +1,225 @@
+/* ========================================
+   Desktop Header
+   方針: 囲み(枠・ボタン)を捨てて、文字と「光」だけで見せる
+   - 現在地: ヘッダー下辺の線が、現在のセクション幅だけ発光する(ホロ投影のビーム)
+======================================== */
+
+.bar {
+  position: relative;
+
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: var(--outline) solid var(--ink);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.content {
+  z-index: 1;
+}
+
+/* ---------- Nav links ---------- */
+
+.link {
+  position: relative;
+
+  padding: 8px 12px;
+
+  color: var(--ink-soft);
+  text-shadow: none;
+  transition:
+    color 160ms ease,
+    text-shadow 200ms ease;
+}
+
+/* hover: 文字の下に細いホロの線がスッと伸びる (枠・背景なし) */
+.link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  height: 1.5px;
+
+  background: linear-gradient(
+    90deg,
+    var(--cyan),
+    var(--holo-mint),
+    var(--yellow)
+  );
+  opacity: 0.8;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.link:hover {
+  color: var(--ink);
+  text-shadow:
+    1px 0 rgba(53, 198, 242, 0.45),
+    -1px 0 rgba(255, 138, 232, 0.35);
+}
+
+.link:hover::after {
+  transform: scaleX(1);
+}
+
+.linkActive,
+.linkActive:hover {
+  color: var(--ink);
+}
+
+/* 現在地はビームが示すので、個別の下線は出さない */
+.linkActive::after {
+  transform: scaleX(0);
+}
+
+/* ---------- Active beam ---------- */
+
+.beam {
+  position: absolute;
+  bottom: calc(var(--outline) * -1);
+  left: 0;
+  z-index: 2;
+
+  width: 0;
+  height: var(--outline);
+
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--cyan) 0%,
+    #fff 28%,
+    var(--holo-mint) 50%,
+    var(--yellow) 74%,
+    var(--holo-pink) 100%
+  );
+  background-size: 300% 100%;
+  box-shadow:
+    0 0 8px 1px rgba(53, 198, 242, 0.7),
+    0 0 20px 3px rgba(126, 247, 220, 0.35);
+
+  opacity: 1;
+  transition:
+    left 460ms cubic-bezier(0.3, 1.2, 0.5, 1),
+    width 360ms cubic-bezier(0.3, 1, 0.5, 1),
+    opacity 200ms ease;
+  animation: beamFlow 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* ビームから文字へ向かって立ち上がる投影光 */
+.beam::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  bottom: 100%;
+  height: 24px;
+
+  background: linear-gradient(
+    to top,
+    rgba(53, 198, 242, 0.3),
+    rgba(126, 247, 220, 0.1) 55%,
+    transparent
+  );
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+}
+
+.beamHidden {
+  opacity: 0;
+}
+
+.beamInstant {
+  transition: opacity 200ms ease;
+}
+
+/* ---------- SNS (枠なし・アイコンのみ) ---------- */
+
+.socialGroup {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+
+  margin-left: 16px;
+  padding-left: 16px;
+}
+
+/* nav / SNS を分ける細い縦線 (ここは情報として意味のある区切り) */
+.socialGroup::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1.5px;
+  height: 20px;
+  margin-top: -10px;
+  background: var(--ink-soft);
+  opacity: 0.35;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+
+  color: var(--ink-soft);
+  transition:
+    color 160ms ease,
+    filter 200ms ease;
+}
+
+.socialLink:hover {
+  color: var(--ink);
+  filter: drop-shadow(1px 0 rgba(53, 198, 242, 0.75))
+    drop-shadow(-1px 0 rgba(255, 138, 232, 0.6));
+}
+
+.socialLinkYouTube:hover {
+  color: var(--coral);
+}
+
+.socialLink:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.socialIcon {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes beamFlow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .bar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .link::after,
+  .beam,
+  .socialLink {
+    animation: none !important;
+    transition: none !important;
+  }
+}

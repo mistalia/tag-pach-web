@@ -1,0 +1,640 @@
+/* ========================================
+   Mobile Menu Button (ステッカー)
+======================================== */
+
+.mobileMenuButton {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 51;
+  overflow: hidden;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+
+  background: #fff;
+  border: var(--outline) solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 3px 3px 0 var(--ink);
+
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background 180ms ease;
+}
+
+.mobileMenuButton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--holo-foil);
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.mobileMenuButton:hover::before {
+  opacity: 0.7;
+}
+
+.mobileMenuButton:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.mobileMenuButton:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+.menuIcon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  width: 24px;
+}
+
+.menuIcon span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.menuIcon span:nth-child(1) {
+  width: 100%;
+}
+
+.menuIcon span:nth-child(2) {
+  width: 100%;
+  background: var(--orange);
+}
+
+.menuIcon span:nth-child(3) {
+  width: 60%;
+}
+
+/* ========================================
+   Mobile Overlay & Header
+======================================== */
+
+.mobileOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: flex;
+  justify-content: flex-end;
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(31, 47, 85, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+
+  animation: fadeIn 240ms ease both;
+}
+
+.header {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(88%, 420px);
+  height: 100%;
+  height: 100dvh;
+
+  padding: max(20px, env(safe-area-inset-top)) 0
+    max(20px, env(safe-area-inset-bottom)) 24px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  color: var(--ink);
+  background: linear-gradient(180deg, #e5f7ff 0%, #bce5fa 58%, #90cef2 100%);
+
+  border-left: var(--outline) solid var(--ink);
+
+  animation: headerIn 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.headerBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.headerBg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.1) 0px,
+    rgba(255, 255, 255, 0.1) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+  opacity: 0.35;
+}
+
+.headerCityscape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10%;
+
+  min-width: 100%;
+  width: 170%;
+  height: 240px;
+
+  opacity: 0.65;
+  -webkit-mask-image: linear-gradient(to top, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 50%, transparent 100%);
+}
+
+.headerFloor {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -8%;
+
+  height: 42%;
+
+  background-image:
+    linear-gradient(rgba(163, 230, 53, 0.45) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(163, 230, 53, 0.45) 1.5px, transparent 1.5px),
+    linear-gradient(rgba(53, 198, 242, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53, 198, 242, 0.16) 1px, transparent 1px);
+  background-size:
+    52px 52px,
+    52px 52px,
+    13px 13px,
+    13px 13px;
+
+  transform: perspective(260px) rotateX(58deg);
+  transform-origin: 50% 100%;
+
+  opacity: 0.7;
+
+  -webkit-mask-image: linear-gradient(to top, #000 25%, transparent);
+  mask-image: linear-gradient(to top, #000 25%, transparent);
+}
+
+.headerHeader,
+.headerNavigation,
+.headerSocials,
+.headerFooter {
+  position: relative;
+  z-index: 1;
+}
+
+.headerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-right: 20px;
+  min-height: 56px;
+}
+
+.headerLogo {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.headerLogo:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+.closeButton {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  background: #fff;
+  border: var(--outline) solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.closeButton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--holo-foil);
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.closeButton:hover::before {
+  opacity: 0.7;
+}
+
+.closeButton:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.closeButton:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.closeButton span {
+  position: absolute;
+  z-index: 1;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.closeButton span:first-child {
+  transform: rotate(45deg);
+}
+
+.closeButton span:last-child {
+  transform: rotate(-45deg);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   Navigation
+   枠・縦線・丸ドットを廃止。
+   現在地 = ホログラムの渦巻ロゴが灯り、ラベルが光る
+======================================== */
+
+.headerNavigation {
+  margin-top: 24px;
+  padding-right: 20px;
+}
+
+.headerNav {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.headerNav li + li {
+  border-top: 1px solid rgba(31, 47, 85, 0.12);
+}
+
+.headerLink {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 62px;
+  padding: 0 0 0 46px;
+
+  color: rgba(31, 47, 85, 0.68);
+  text-decoration: none;
+
+  font-family: var(
+    --font-rounded,
+    "M PLUS Rounded 1c",
+    "Hiragino Maru Gothic ProN",
+    "Yu Gothic",
+    sans-serif
+  );
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+
+  transition: color 160ms ease;
+
+  animation: itemIn 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(140ms + var(--i, 0) * 55ms);
+}
+
+.headerLink:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+.headerLinkLabel {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  min-width: 0;
+  padding: 6px 0;
+
+  transition:
+    transform 160ms ease,
+    text-shadow 180ms ease;
+}
+
+.headerLink:hover {
+  color: var(--ink);
+}
+
+.headerLink:hover .headerLinkLabel {
+  transform: translateX(4px);
+}
+
+/* --- ホログラム渦巻ロゴ（約4.5周・大きめ） --- */
+
+.headerMarker {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 180ms ease,
+    transform 220ms ease;
+  pointer-events: none;
+}
+
+.headerMarker::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    #fff3b0 0%,
+    var(--orange) 52%,
+    #ff6b4a 100%
+  );
+  background-size: 140% 140%;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M14 14c0-.8.6-1.4 1.4-1.4 1.2 0 2.1.9 2.1 2.1 0 1.9-1.6 3.5-3.5 3.5-2.8 0-5-2.2-5-5 0-3.6 2.9-6.5 6.5-6.5 4.4 0 8 3.6 8 8 0 5.2-4.3 9.5-9.5 9.5-6.1 0-11-4.9-11-11 0-6.9 5.6-12.5 12.5-12.5 7.4 0 13.2 5.7 13.5 13'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M14 14c0-.8.6-1.4 1.4-1.4 1.2 0 2.1.9 2.1 2.1 0 1.9-1.6 3.5-3.5 3.5-2.8 0-5-2.2-5-5 0-3.6 2.9-6.5 6.5-6.5 4.4 0 8 3.6 8 8 0 5.2-4.3 9.5-9.5 9.5-6.1 0-11-4.9-11-11 0-6.9 5.6-12.5 12.5-12.5 7.4 0 13.2 5.7 13.5 13'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.headerLink:hover .headerMarker {
+  opacity: 0.45;
+  transform: translateX(0);
+}
+
+/* --- 現在地 --- */
+
+.headerLinkActive,
+.headerLinkActive:hover {
+  color: var(--orange);
+}
+
+.headerLinkActive .headerLinkLabel,
+.headerLinkActive:hover .headerLinkLabel {
+  transform: none;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.95),
+    0 0 16px rgba(53, 198, 242, 0.55);
+}
+
+.headerLinkActive .headerMarker,
+.headerLinkActive:hover .headerMarker {
+  opacity: 1;
+  transform: translateX(0);
+  filter: drop-shadow(0 0 6px rgba(255, 138, 61, 0.75));
+  animation: markerIn 380ms cubic-bezier(0.2, 0.8, 0.2, 1) 360ms both;
+}
+
+.headerLinkActive .headerMarker::before {
+  animation: holoShift 6s ease-in-out infinite;
+}
+
+/* ========================================
+   Mobile Socials (枠なし)
+======================================== */
+
+.headerSocials {
+  display: flex;
+  align-items: center;
+  gap: 0;
+
+  margin-top: 8px;
+  padding: 14px 20px 0 14px;
+  border-top: 1px solid rgba(31, 47, 85, 0.12);
+  margin-right: 20px;
+
+  animation: itemIn 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(140ms + var(--i, 0) * 55ms);
+}
+
+.headerSocialCard {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 0 20px 0 0;
+
+  color: rgba(31, 47, 85, 0.75);
+  text-decoration: none;
+  font-family: var(
+    --font-rounded,
+    "M PLUS Rounded 1c",
+    "Hiragino Maru Gothic ProN",
+    "Yu Gothic",
+    sans-serif
+  );
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+
+  transition: color 160ms ease;
+}
+
+.headerSocialCard + .headerSocialCard {
+  padding-left: 20px;
+  border-left: 1.5px solid rgba(31, 47, 85, 0.25);
+}
+
+.headerSocialCard:hover,
+.headerSocialCard:active {
+  color: var(--ink);
+}
+
+.headerSocialYouTube:hover,
+.headerSocialYouTube:active {
+  color: var(--coral);
+}
+
+.headerSocialCard:hover .headerSocialIcon {
+  filter: drop-shadow(1px 0 rgba(53, 198, 242, 0.75))
+    drop-shadow(-1px 0 rgba(255, 138, 232, 0.6));
+}
+
+.headerSocialCard:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.headerSocialIcon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   Footer
+======================================== */
+
+.headerFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-top: auto;
+  padding: 24px 20px 0 0;
+}
+
+.headerCopyright {
+  padding-left: 14px;
+
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  opacity: 0.75;
+}
+
+/* ========================================
+   Animations & Responsive
+======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes headerIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* マーカーがスッと灯る */
+@keyframes markerIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes holoShift {
+  0%,
+  100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .header {
+    width: 92%;
+    padding-left: 20px;
+  }
+
+  .headerLink {
+    min-height: 58px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileMenuButton,
+  .mobileMenuButton::before,
+  .closeButton,
+  .closeButton::before,
+  .header,
+  .backdrop,
+  .headerLink,
+  .headerLinkLabel,
+  .headerMarker,
+  .headerMarker::before,
+  .headerSocials,
+  .headerSocialCard {
+    animation: none !important;
+    transition: none !important;
+  }
+}

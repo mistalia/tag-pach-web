@@ -1,28 +1,27 @@
-/* ========================================
-  Futuristic Description Panel
-======================================== */
-
 .panel {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  padding: clamp(1rem, 3cqw, 1.75rem);
 
-  border: 1px solid rgba(125, 211, 252, 0.28);
+  border: 1px solid rgba(125, 211, 252, 0.36);
   border-radius: 0.75rem;
 
+  /* 背面とのコントラストを確保するため不透明度を少しアップ */
   background: linear-gradient(
     135deg,
-    rgba(8, 27, 49, 0.38),
-    rgba(10, 38, 66, 0.32) 55%,
-    rgba(5, 20, 39, 0.22)
+    rgba(6, 22, 42, 0.72),
+    rgba(8, 32, 58, 0.64) 55%,
+    rgba(4, 16, 32, 0.58)
   );
 
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 
   box-shadow:
-    0 0 20px rgba(56, 189, 248, 0.1),
-    inset 0 0 20px rgba(56, 189, 248, 0.04);
+    0 8px 24px rgba(2, 12, 27, 0.35),
+    0 0 20px rgba(56, 189, 248, 0.12),
+    inset 0 0 20px rgba(56, 189, 248, 0.05);
 }
 
 /* Top highlight */
@@ -30,18 +29,15 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-
   height: 1px;
-
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(56, 189, 248, 0.2) 10%,
-    rgba(125, 211, 252, 0.95) 50%,
-    rgba(56, 189, 248, 0.2) 90%,
+    rgba(56, 189, 248, 0.25) 10%,
+    rgba(186, 230, 253, 0.95) 50%,
+    rgba(56, 189, 248, 0.25) 90%,
     transparent 100%
   );
-
   pointer-events: none;
 }
 
@@ -50,7 +46,6 @@
   content: "";
   position: absolute;
   inset: 0;
-
   background:
     linear-gradient(#67e8f9, #67e8f9) top left / 18px 2px no-repeat,
     linear-gradient(#67e8f9, #67e8f9) top left / 2px 18px no-repeat,
@@ -60,17 +55,18 @@
     linear-gradient(#67e8f9, #67e8f9) bottom left / 2px 18px no-repeat,
     linear-gradient(#67e8f9, #67e8f9) bottom right / 18px 2px no-repeat,
     linear-gradient(#67e8f9, #67e8f9) bottom right / 2px 18px no-repeat;
-
-  opacity: 0.65;
+  opacity: 0.75;
   pointer-events: none;
 }
 
 /* Panel text */
 .panel h3 {
-  color: #f0f9ff;
-  text-shadow: 0 0 8px rgba(125, 211, 252, 0.2);
+  color: #f8fafc;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 .panel p {
-  color: rgba(226, 240, 255, 0.92);
+  color: rgba(241, 245, 249, 0.95);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }

@@ -9,14 +9,16 @@ export type DescriptionPanelProps = {
 export function DescriptionPanel({
   title,
   description,
-  titleSize = "text-[5cqw]",
-  descriptionSize = "text-[2cqw]",
+  titleSize = "text-[clamp(1.125rem,4cqw,2rem)]",
+  descriptionSize = "text-[clamp(0.875rem,1.8cqw,1.125rem)]",
   className = "",
 }: DescriptionPanelProps) {
   return (
-    <section className={`flex flex-col gap-2 ${className}`}>
-      <h3 className={`${titleSize} font-bold `}>{title}</h3>
-      <p className={`${descriptionSize} leading-relaxed`}>{description}</p>
+    <section className={`flex flex-col gap-2.5 ${className}`}>
+      <h3 className={`${titleSize} font-bold leading-snug`}>{title}</h3>
+      <p className={`${descriptionSize} leading-relaxed max-w-[65ch]`}>
+        {description}
+      </p>
     </section>
   );
 }
