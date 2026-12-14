@@ -55,6 +55,7 @@ export function CharactersDesktop({
             <DescriptionPanel
               title={magu.name}
               description={magu.description}
+              variant="playful"
             />
           </div>
 
@@ -94,6 +95,7 @@ export function CharactersDesktop({
             <DescriptionPanel
               title={oshiro.name}
               description={oshiro.description}
+              variant="playful"
             />
           </div>
         </div>

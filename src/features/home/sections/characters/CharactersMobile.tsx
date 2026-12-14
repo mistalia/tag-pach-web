@@ -60,6 +60,7 @@ export function CharactersMobile({
         <DescriptionPanel
           title={character.name}
           description={character.description}
+          variant="playful"
           className="mx-[25%]"
         />
       </div>

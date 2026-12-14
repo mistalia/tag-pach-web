@@ -9,7 +9,6 @@ export function CharactersSection() {
       id={SECTIONS.CHARACTERS}
       className="bg-[#ffffff]"
     >
-      <SectionTitle sectionId={SECTIONS.CHARACTERS} />
       <CharactersLayout />
     </SectionWrapper>
   );

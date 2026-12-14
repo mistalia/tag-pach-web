@@ -18,7 +18,6 @@ export function GameSection() {
   return (
     <SectionWrapper id={SECTIONS.GAME} background={<GameBackgroundVideo />}>
       <MonitorOverlay />
-      <SectionTitle sectionId={SECTIONS.GAME} />
 
       {/* Description */}
       <div
