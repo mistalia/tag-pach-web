@@ -49,17 +49,12 @@ export function WorldModelViewer() {
   }, []);
 
   return (
-    <div id="world-model-viewer" className={styles.viewer}>
+    <div id="world-model-viewer" className={styles.viewer} data-model={selectedId}>
       <div className={styles.modelStage}>
         <div
           className={styles.canvasFrame}
           aria-label={`${selectedModel.name} 3Dモデル`}
         >
-          <div className={styles.radar} aria-hidden="true">
-            <span className={styles.radarOuter} />
-            <span className={styles.radarInner} />
-            <span className={styles.radarTicks} />
-          </div>
           {isNearViewport && (
             <WorldCanvas
               key={retryKey}

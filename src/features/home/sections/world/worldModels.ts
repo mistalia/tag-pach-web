@@ -29,7 +29,11 @@ export const WORLD_MODELS: WorldModelConfig[] = [
     // Convert the model's depth axis to vertical; keep the feet facing down.
     rotation: [-Math.PI / 2, 0, 0],
     scale: 1.1,
-    hologram: {},
+    hologram: {
+      color: "#4f853c",
+      accentColor: "#b1d867",
+      coreColor: "#f7f2d2",
+    },
     motion: {
       autoRotate: true,
       rotationSpeed: 0.35,
@@ -44,8 +48,12 @@ export const WORLD_MODELS: WorldModelConfig[] = [
     pointCloudSrc: "/world-points/gasha.f32",
     position: [0, 0, 0],
     rotation: [0, 0, 0],
-    scale: 1.4,
-    hologram: {},
+    scale: 1.55,
+    hologram: {
+      color: "#b96326",
+      accentColor: "#ffac56",
+      coreColor: "#fff0d7",
+    },
     motion: {
       autoRotate: true,
       rotationSpeed: 0.35,
@@ -60,8 +68,12 @@ export const WORLD_MODELS: WorldModelConfig[] = [
     pointCloudSrc: "/world-points/penta.f32",
     position: [0, 0, 0],
     rotation: [-Math.PI / 2, 0, 0],
-    scale: 1.4,
-    hologram: {},
+    scale: 1.55,
+    hologram: {
+      color: "#2867b6",
+      accentColor: "#79bcff",
+      coreColor: "#e8f5ff",
+    },
     motion: {
       autoRotate: true,
       rotationSpeed: 0.35,

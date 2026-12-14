@@ -1,7 +1,7 @@
 "use client";
 
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
-import { useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import type { WorldModelConfig } from "./worldModels";
 import { WORLD_MODELS } from "./worldModels";
@@ -67,6 +67,12 @@ type HologramModelProps = {
   onReady: () => void;
 };
 
+type HologramColors = {
+  color: THREE.Color;
+  accentColor: THREE.Color;
+  coreColor: THREE.Color;
+};
+
 export function HologramModel({ model, isActive, onReady }: HologramModelProps) {
   const pointCloudData = useLoader(THREE.FileLoader, WORLD_MODELS.map((item) => item.pointCloudSrc), (loader) => {
     loader.setResponseType("arraybuffer");
@@ -75,10 +81,14 @@ export function HologramModel({ model, isActive, onReady }: HologramModelProps) 
   const groupRef = useRef<THREE.Group>(null);
   const materialRef = useRef<THREE.ShaderMaterial | null>(null);
   const modelIdRef = useRef(model.id);
+  const [initialModelId] = useState(model.id);
+  const [initialHologram] = useState(() => ({ ...WORLD_HOLOGRAM_CONFIG, ...model.hologram }));
   const transitionRef = useRef<{
     from: Float32Array;
     to: Float32Array;
     finalPositions: Float32Array;
+    colorFrom: HologramColors;
+    colorTo: HologramColors;
     elapsed: number;
     duration: number;
   } | null>(null);
@@ -97,22 +107,22 @@ export function HologramModel({ model, isActive, onReady }: HologramModelProps) 
 
   const geometry = useMemo(() => {
     const pointsGeometry = new THREE.BufferGeometry();
-    const initialIndex = WORLD_MODELS.findIndex((item) => item.id === modelIdRef.current);
+    const initialIndex = WORLD_MODELS.findIndex((item) => item.id === initialModelId);
     pointsGeometry.setAttribute("position", new THREE.BufferAttribute(pointBuffers[initialIndex].slice(), 3));
     pointsGeometry.computeBoundingSphere();
     return pointsGeometry;
-  }, [pointBuffers]);
+  }, [initialModelId, pointBuffers]);
 
   const material = useMemo(() => new THREE.ShaderMaterial({
     uniforms: {
-      uColor: { value: new THREE.Color(hologram.color) },
-      uAccentColor: { value: new THREE.Color(hologram.accentColor) },
-      uCoreColor: { value: new THREE.Color(hologram.coreColor) },
-      uOpacity: { value: hologram.opacity },
-      uGlow: { value: hologram.glow },
-      uPointSize: { value: hologram.pointSize },
-      uTwinkleAmount: { value: hologram.twinkleAmount },
-      uTwinkleSpeed: { value: hologram.twinkleSpeed },
+      uColor: { value: new THREE.Color(initialHologram.color) },
+      uAccentColor: { value: new THREE.Color(initialHologram.accentColor) },
+      uCoreColor: { value: new THREE.Color(initialHologram.coreColor) },
+      uOpacity: { value: initialHologram.opacity },
+      uGlow: { value: initialHologram.glow },
+      uPointSize: { value: initialHologram.pointSize },
+      uTwinkleAmount: { value: initialHologram.twinkleAmount },
+      uTwinkleSpeed: { value: initialHologram.twinkleSpeed },
       uTime: { value: 0 },
     },
     vertexShader,
@@ -121,8 +131,7 @@ export function HologramModel({ model, isActive, onReady }: HologramModelProps) 
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     toneMapped: false,
-  }), [hologram.accentColor, hologram.color, hologram.coreColor, hologram.glow,
-    hologram.opacity, hologram.pointSize, hologram.twinkleAmount, hologram.twinkleSpeed]);
+  }), [initialHologram]);
 
   const points = useMemo(() => {
     const particlePoints = new THREE.Points(geometry, material);
@@ -147,6 +156,8 @@ export function HologramModel({ model, isActive, onReady }: HologramModelProps) 
     invalidate();
   }, [invalidate, isActive]);
 
+  // Three.js geometry is an intentionally mutable resource during a point-cloud transition.
+  // eslint-disable-next-line react-hooks/immutability
   useEffect(() => {
     const previousId = modelIdRef.current;
     modelIdRef.current = model.id;
@@ -154,9 +165,22 @@ export function HologramModel({ model, isActive, onReady }: HologramModelProps) 
 
     const targetIndex = WORLD_MODELS.findIndex((item) => item.id === model.id);
     const finalPositions = pointBuffers[targetIndex];
+    const colorFrom = {
+      color: material.uniforms.uColor.value.clone(),
+      accentColor: material.uniforms.uAccentColor.value.clone(),
+      coreColor: material.uniforms.uCoreColor.value.clone(),
+    };
+    const colorTo = {
+      color: new THREE.Color(hologram.color),
+      accentColor: new THREE.Color(hologram.accentColor),
+      coreColor: new THREE.Color(hologram.coreColor),
+    };
     if (prefersReducedMotion) {
       geometry.setAttribute("position", new THREE.BufferAttribute(finalPositions.slice(), 3));
       geometry.computeBoundingSphere();
+      material.uniforms.uColor.value.copy(colorTo.color);
+      material.uniforms.uAccentColor.value.copy(colorTo.accentColor);
+      material.uniforms.uCoreColor.value.copy(colorTo.coreColor);
       transitionRef.current = null;
       invalidate();
       return;
@@ -177,20 +201,39 @@ export function HologramModel({ model, isActive, onReady }: HologramModelProps) 
     const from = expand(currentPositions);
     const to = expand(finalPositions);
     geometry.setAttribute("position", new THREE.BufferAttribute(from.slice(), 3));
-    points.frustumCulled = false;
-    transitionRef.current = { from, to, finalPositions, elapsed: 0, duration: 0.82 };
+    let maxRadiusSquared = 0;
+    for (let index = 0; index < from.length; index += 3) {
+      const fromRadiusSquared = from[index] ** 2 + from[index + 1] ** 2 + from[index + 2] ** 2;
+      const toRadiusSquared = to[index] ** 2 + to[index + 1] ** 2 + to[index + 2] ** 2;
+      maxRadiusSquared = Math.max(maxRadiusSquared, fromRadiusSquared, toRadiusSquared);
+    }
+    // Keep culling safe while points move between the two model bounds.
+    // eslint-disable-next-line react-hooks/immutability
+    geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), Math.sqrt(maxRadiusSquared) + 0.24);
+    transitionRef.current = {
+      from,
+      to,
+      finalPositions,
+      colorFrom,
+      colorTo,
+      elapsed: 0,
+      duration: 0.82,
+    };
     invalidate();
-  }, [geometry, invalidate, model.id, pointBuffers, points, prefersReducedMotion]);
+  }, [geometry, hologram.accentColor, hologram.color, hologram.coreColor, invalidate, material, model.id, pointBuffers, points, prefersReducedMotion]);
 
   useEffect(() => {
     const transition = transitionRef.current;
     if (!prefersReducedMotion || !transition) return;
     geometry.setAttribute("position", new THREE.BufferAttribute(transition.finalPositions.slice(), 3));
     geometry.computeBoundingSphere();
-    points.frustumCulled = true;
+    const uniforms = material.uniforms;
+    uniforms.uColor.value.copy(transition.colorTo.color);
+    uniforms.uAccentColor.value.copy(transition.colorTo.accentColor);
+    uniforms.uCoreColor.value.copy(transition.colorTo.coreColor);
     transitionRef.current = null;
     invalidate();
-  }, [geometry, invalidate, points, prefersReducedMotion]);
+  }, [geometry, invalidate, material, points, prefersReducedMotion]);
 
   useLayoutEffect(() => {
     if (!(camera instanceof THREE.PerspectiveCamera) || !geometry.boundingSphere) return;
@@ -229,11 +272,14 @@ export function HologramModel({ model, isActive, onReady }: HologramModelProps) 
         positions[offset + 1] = THREE.MathUtils.lerp(transition.from[offset + 1], transition.to[offset + 1], eased) + vertical * burst;
         positions[offset + 2] = THREE.MathUtils.lerp(transition.from[offset + 2], transition.to[offset + 2], eased) + Math.sin(angle) * burst;
       }
+      const uniforms = material.uniforms;
+      uniforms.uColor.value.copy(transition.colorFrom.color).lerp(transition.colorTo.color, eased);
+      uniforms.uAccentColor.value.copy(transition.colorFrom.accentColor).lerp(transition.colorTo.accentColor, eased);
+      uniforms.uCoreColor.value.copy(transition.colorFrom.coreColor).lerp(transition.colorTo.coreColor, eased);
       position.needsUpdate = true;
       if (progress >= 1) {
         geometry.setAttribute("position", new THREE.BufferAttribute(transition.finalPositions.slice(), 3));
         geometry.computeBoundingSphere();
-        points.frustumCulled = true;
         transitionRef.current = null;
       }
       invalidate();
