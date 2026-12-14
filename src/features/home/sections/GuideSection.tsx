@@ -1,6 +1,5 @@
 import { SectionWrapper } from "../components/SectionWrapper";
 import { SECTIONS } from "@/constants/sections";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 
 export function GuideSection() {
   return (

@@ -1,4 +1,3 @@
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SECTIONS } from "@/constants/sections";
 import { SectionWrapper } from "../../components/SectionWrapper";
 import { CharactersLayout } from "./CharactersLayout";

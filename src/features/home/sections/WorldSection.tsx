@@ -1,6 +1,5 @@
 import { SECTIONS } from "@/constants/sections";
 import { SectionWrapper } from "../components/SectionWrapper";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Cityscape } from "@/components/effects/Cityscape";
 import { WorldModelViewer } from "./world/WorldModelViewer";
 import styles from "./world/WorldSection.module.css";
