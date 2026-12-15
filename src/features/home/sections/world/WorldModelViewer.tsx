@@ -77,7 +77,7 @@ export function WorldModelViewer() {
       <div className={styles.details}>
         <DescriptionPanel
           title={selectedModel.title}
-          description="Tag Pachの世界に暮らすキャラクターたち。"
+          description={selectedModel.description}
           variant="playful"
           className={styles.descriptionPanel}
         />

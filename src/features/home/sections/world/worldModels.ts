@@ -4,6 +4,7 @@ export type WorldModelConfig = {
   id: string;
   name: string;
   title: string;
+  description: string;
   pointCloudSrc: string;
   position: [number, number, number];
   rotation: [number, number, number];
@@ -24,6 +25,7 @@ export const WORLD_MODELS: WorldModelConfig[] = [
     id: "koma",
     name: "コマノコ",
     title: "コマノコ",
+    description: "コマノコの説明",
     pointCloudSrc: "/world-points/koma.f32",
     position: [0, 0, 0],
     // Convert the model's depth axis to vertical; keep the feet facing down.
@@ -45,6 +47,7 @@ export const WORLD_MODELS: WorldModelConfig[] = [
     id: "gasha",
     name: "ガシャゴン",
     title: "ガシャゴン",
+    description: "ガシャゴンの説明",
     pointCloudSrc: "/world-points/gasha.f32",
     position: [0, 0, 0],
     rotation: [0, 0, 0],
@@ -65,6 +68,7 @@ export const WORLD_MODELS: WorldModelConfig[] = [
     id: "penta",
     name: "ペンタクロウ",
     title: "ペンタクロウ",
+    description: "ペンタクロウの説明",
     pointCloudSrc: "/world-points/penta.f32",
     position: [0, 0, 0],
     rotation: [-Math.PI / 2, 0, 0],
