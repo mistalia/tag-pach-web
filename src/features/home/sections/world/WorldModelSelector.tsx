@@ -1,7 +1,7 @@
 "use client";
 
 import { ImageGlow } from "@/components/ui/ImageGlow";
-import styles from "./WorldSection.module.css";
+import styles from "./WorldSelector.module.css";
 import type { WorldModelConfig } from "./worldModels";
 
 const MODEL_ICONS: Record<string, { src: string; outline: string; glow: string }> = {
@@ -14,13 +14,14 @@ type WorldModelSelectorProps = {
   models: WorldModelConfig[];
   selectedId: string;
   onSelect: (id: string) => void;
+  className?: string;
 };
 
-export function WorldModelSelector({ models, selectedId, onSelect }: WorldModelSelectorProps) {
+export function WorldModelSelector({ models, selectedId, onSelect, className }: WorldModelSelectorProps) {
   const selectedIndex = models.findIndex((model) => model.id === selectedId);
 
   return (
-    <div className={styles.selector} role="group" aria-label="モデルを選択">
+    <div className={`${styles.selector} ${className ?? ""}`} role="group" aria-label="モデルを選択">
       {models.map((model, index) => {
         const icon = MODEL_ICONS[model.id];
         const isActive = model.id === selectedId;

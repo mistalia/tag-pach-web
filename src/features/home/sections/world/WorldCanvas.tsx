@@ -4,7 +4,7 @@ import { Canvas } from "@react-three/fiber";
 import { Component, Suspense, type ReactNode } from "react";
 import type { WorldModelConfig } from "./worldModels";
 import { HologramModel } from "./HologramModel";
-import styles from "./WorldSection.module.css";
+import styles from "./WorldModel.module.css";
 
 type WorldCanvasProps = {
   model: WorldModelConfig;

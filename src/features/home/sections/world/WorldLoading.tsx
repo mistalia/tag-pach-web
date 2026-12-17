@@ -1,4 +1,4 @@
-import styles from "./WorldSection.module.css";
+import styles from "./WorldModel.module.css";
 
 export function WorldLoading() {
   return (

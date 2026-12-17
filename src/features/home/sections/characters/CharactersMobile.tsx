@@ -58,17 +58,20 @@ export function CharactersMobile({
       </div>
 
       {/* Description */}
-      <div className="absolute inset-x-[5%] bottom-[18%]">
+      <div className="absolute inset-x-[5%] top-[73%]">
         <DescriptionPanel
           title={character.name}
+          titleSize="text-[3cqw]"
           description={character.description}
+          descriptionSize="text-[1.5cqw]"
+          descriptionMaxLines={3}
           variant="playful"
           className="mx-[25%]"
         />
       </div>
 
       {/* Character Switcher */}
-      <div className="absolute inset-x-0 bottom-[6%]">
+      <div className="absolute inset-x-0 bottom-[4%]">
         <CharacterSwitcher activeIndex={activeIndex} onChange={onChange} />
       </div>
 

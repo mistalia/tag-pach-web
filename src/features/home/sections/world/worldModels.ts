@@ -4,6 +4,7 @@ export type WorldModelConfig = {
   id: string;
   name: string;
   title: string;
+  subtitle: string;
   description: string;
   pointCloudSrc: string;
   position: [number, number, number];
@@ -25,6 +26,7 @@ export const WORLD_MODELS: WorldModelConfig[] = [
     id: "koma",
     name: "コマノコ",
     title: "コマノコ",
+    subtitle: "KOMANOKO",
     description: "コマノコの説明",
     pointCloudSrc: "/world-points/koma.f32",
     position: [0, 0, 0],
@@ -47,6 +49,7 @@ export const WORLD_MODELS: WorldModelConfig[] = [
     id: "gasha",
     name: "ガシャゴン",
     title: "ガシャゴン",
+    subtitle: "LABP Device",
     description: "ガシャゴンの説明",
     pointCloudSrc: "/world-points/gasha.f32",
     position: [0, 0, 0],
@@ -54,8 +57,8 @@ export const WORLD_MODELS: WorldModelConfig[] = [
     scale: 1.55,
     hologram: {
       color: "#b96326",
-      accentColor: "#ffac56",
-      coreColor: "#fff0d7",
+      accentColor: "#e98417",
+      coreColor: "#e9d6b4",
     },
     motion: {
       autoRotate: true,
@@ -68,6 +71,7 @@ export const WORLD_MODELS: WorldModelConfig[] = [
     id: "penta",
     name: "ペンタクロウ",
     title: "ペンタクロウ",
+    subtitle: "LABP Device",
     description: "ペンタクロウの説明",
     pointCloudSrc: "/world-points/penta.f32",
     position: [0, 0, 0],

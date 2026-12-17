@@ -81,8 +81,43 @@
   max-width: 65ch;
   margin: 0;
   color: #405a83;
-  font-size: clamp(0.82rem, 1.55cqw, 1rem);
   font-weight: 500;
   line-height: 1.8;
   letter-spacing: 0.025em;
+  max-block-size: 8.1em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(149, 191, 208, 0.55) rgba(149, 191, 208, 0.08);
+  scrollbar-width: thin;
+}
+
+.description::-webkit-scrollbar {
+  width: 0.35em;
+}
+
+.description::-webkit-scrollbar-track {
+  background: rgba(149, 191, 208, 0.08);
+  border-radius: 999px;
+}
+
+.description::-webkit-scrollbar-thumb {
+  background: rgba(149, 191, 208, 0.55);
+  border-radius: 999px;
+}
+
+.subtitle {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.22em 0.68em;
+  border: 1px solid rgba(158, 199, 216, 0.3);
+  border-radius: 999px;
+  color: #9ebfd0;
+  background: rgba(100, 151, 172, 0.1);
+  font-size: clamp(0.65rem, 1.05cqw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
 }

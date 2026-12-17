@@ -56,7 +56,9 @@ export function CharactersDesktop({
           <div className="w-[32%] shrink-0 translate-y-[80px] translate-x-[20px]">
             <DescriptionPanel
               title={magu.name}
+              titleSize="text-[2.5vw]"
               description={magu.description}
+              descriptionSize="text-[1.2vw]"
               variant="playful"
             />
           </div>
@@ -98,6 +100,8 @@ export function CharactersDesktop({
               title={oshiro.name}
               description={oshiro.description}
               variant="playful"
+              titleSize="text-[2.5vw]"
+              descriptionSize="text-[1.2vw]"
             />
           </div>
         </div>

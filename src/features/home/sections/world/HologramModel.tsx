@@ -46,6 +46,7 @@ const fragmentShader = /* glsl */ `
 `;
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const PORTRAIT_LAYOUT_QUERY = "(max-aspect-ratio: 1 / 1)";
 
 function subscribeReducedMotion(onChange: () => void) {
   const media = window.matchMedia(REDUCED_MOTION_QUERY);
@@ -58,6 +59,20 @@ function usePrefersReducedMotion() {
     subscribeReducedMotion,
     () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
     () => true,
+  );
+}
+
+function subscribePortraitLayout(onChange: () => void) {
+  const media = window.matchMedia(PORTRAIT_LAYOUT_QUERY);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function useIsPortraitLayout() {
+  return useSyncExternalStore(
+    subscribePortraitLayout,
+    () => window.matchMedia(PORTRAIT_LAYOUT_QUERY).matches,
+    () => false,
   );
 }
 
@@ -96,6 +111,7 @@ export function HologramModel({ model, isActive, onReady }: HologramModelProps) 
   const camera = useThree((state) => state.camera);
   const size = useThree((state) => state.size);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const isPortraitLayout = useIsPortraitLayout();
   const hologram = { ...WORLD_HOLOGRAM_CONFIG, ...model.hologram };
 
   const pointBuffers = useMemo(() => pointCloudData.map((data, index) => {
@@ -155,6 +171,17 @@ export function HologramModel({ model, isActive, onReady }: HologramModelProps) 
   useEffect(() => {
     invalidate();
   }, [invalidate, isActive]);
+
+  useLayoutEffect(() => {
+    const responsiveScale = THREE.MathUtils.clamp(size.width / 1000, 0.45, 1.35);
+    const pointSizeScale = isPortraitLayout
+      ? Math.max(responsiveScale, hologram.portraitPointSizeScale)
+      : responsiveScale;
+    // Three.js shader uniforms are mutable render state, like the geometry below.
+    // eslint-disable-next-line react-hooks/immutability
+    material.uniforms.uPointSize.value = hologram.pointSize * pointSizeScale;
+    invalidate();
+  }, [hologram.pointSize, hologram.portraitPointSizeScale, invalidate, isPortraitLayout, material, size.width]);
 
   // Three.js geometry is an intentionally mutable resource during a point-cloud transition.
   // eslint-disable-next-line react-hooks/immutability
