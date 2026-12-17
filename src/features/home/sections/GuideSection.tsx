@@ -7,7 +7,7 @@ export function GuideSection() {
       id={SECTIONS.GUIDE}
       baseBg="bg-[#ffffff]"
     >
-      {/* <SectionTitle sectionId={SECTIONS.GUIDE} /> */}
+      <h1>Guide</h1>
     </SectionWrapper>
   );
 }
