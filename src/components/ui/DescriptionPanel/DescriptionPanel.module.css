@@ -1,47 +1,26 @@
+/* Default panel is kept for GameSection's dedicated monitor overlay. */
 .panel {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: clamp(1rem, 3cqw, 1.75rem);
-
   border: 1px solid rgba(125, 211, 252, 0.36);
   border-radius: 0.75rem;
-
-  /* 背面とのコントラストを確保するため不透明度を少しアップ */
-  background: linear-gradient(
-    135deg,
-    rgba(6, 22, 42, 0.72),
-    rgba(8, 32, 58, 0.64) 55%,
-    rgba(4, 16, 32, 0.58)
-  );
-
+  background: linear-gradient(135deg, rgba(6, 22, 42, 0.72), rgba(8, 32, 58, 0.64) 55%, rgba(4, 16, 32, 0.58));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-
-  box-shadow:
-    0 8px 24px rgba(2, 12, 27, 0.35),
-    0 0 20px rgba(56, 189, 248, 0.12),
-    inset 0 0 20px rgba(56, 189, 248, 0.05);
+  box-shadow: 0 8px 24px rgba(2, 12, 27, 0.35), 0 0 20px rgba(56, 189, 248, 0.12), inset 0 0 20px rgba(56, 189, 248, 0.05);
 }
 
-/* Top highlight */
 .panel::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(56, 189, 248, 0.25) 10%,
-    rgba(186, 230, 253, 0.95) 50%,
-    rgba(56, 189, 248, 0.25) 90%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.25) 10%, rgba(186, 230, 253, 0.95) 50%, rgba(56, 189, 248, 0.25) 90%, transparent);
   pointer-events: none;
 }
 
-/* HUD corner accents */
 .panel::after {
   content: "";
   position: absolute;
@@ -59,7 +38,6 @@
   pointer-events: none;
 }
 
-/* Panel text */
 .panel h3 {
   color: #f8fafc;
   letter-spacing: 0.02em;
@@ -69,4 +47,77 @@
 .panel p {
   color: rgba(241, 245, 249, 0.95);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.playful {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: #1c3563;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.035em;
+}
+
+.title::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #ff963f;
+  box-shadow: 0 0 0 0.22rem rgba(255, 150, 63, 0.16);
+}
+
+.description {
+  max-width: 65ch;
+  margin: 0;
+  color: #405a83;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.025em;
+  max-block-size: 8.1em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(149, 191, 208, 0.55) rgba(149, 191, 208, 0.08);
+  scrollbar-width: thin;
+}
+
+.description::-webkit-scrollbar {
+  width: 0.35em;
+}
+
+.description::-webkit-scrollbar-track {
+  background: rgba(149, 191, 208, 0.08);
+  border-radius: 999px;
+}
+
+.description::-webkit-scrollbar-thumb {
+  background: rgba(149, 191, 208, 0.55);
+  border-radius: 999px;
+}
+
+.subtitle {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.22em 0.68em;
+  border: 1px solid rgba(158, 199, 216, 0.3);
+  border-radius: 999px;
+  color: #9ebfd0;
+  background: rgba(100, 151, 172, 0.1);
+  font-size: clamp(0.65rem, 1.05cqw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
 }

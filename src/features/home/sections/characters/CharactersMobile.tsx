@@ -15,21 +15,23 @@ interface CharactersMobileProps {
 const CHARACTERS = [
   {
     id: "magu",
-    name: "MAGU",
+    name: "マグニフィカ",
     imageSrc: "/images/characters/magu.webp",
     imageAlt: "Magu",
     videoSrc: "/videos/characters/magu.mp4",
     videoPoster: "/images/characters/magu-3d-poster.webp",
-    description: "Character description for Magu.",
+    description:
+      "モノづくり大好きストリーマー。ノリと勢いで様々な物をクラフトする配信と、天真爛漫な姿に魅了されたファンは数知れず。タッグパッチでは、イケイケな攻めの戦い方を得意としている。",
   },
   {
     id: "oshiro",
-    name: "OSHIRO",
+    name: "オシロ",
     imageSrc: "/images/characters/oshiro.webp",
     imageAlt: "Oshiro",
     videoSrc: "/videos/characters/oshiro.mp4",
     videoPoster: "/images/characters/oshiro-3d-poster.webp",
-    description: "Character description for Oshiro.",
+    description:
+      "100年後の高度化したインターネットの治安を守るホワイトハッカーストリーマー。おどおどしている見た目とは裏腹に、ハッキングの仕組みや対策手法などの解説が分かりやすく、一部のファンから絶大な支持を得ている。タッグパッチでは、先を読んだテクニカルな戦い方を得意としている。",
   },
 ] as const;
 
@@ -56,16 +58,20 @@ export function CharactersMobile({
       </div>
 
       {/* Description */}
-      <div className="absolute inset-x-[5%] bottom-[18%]">
+      <div className="absolute inset-x-[5%] top-[73%]">
         <DescriptionPanel
           title={character.name}
+          titleSize="text-[3cqw]"
           description={character.description}
+          descriptionSize="text-[1.5cqw]"
+          descriptionMaxLines={3}
+          variant="playful"
           className="mx-[25%]"
         />
       </div>
 
       {/* Character Switcher */}
-      <div className="absolute inset-x-0 bottom-[6%]">
+      <div className="absolute inset-x-0 bottom-[4%]">
         <CharacterSwitcher activeIndex={activeIndex} onChange={onChange} />
       </div>
 

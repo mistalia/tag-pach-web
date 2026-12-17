@@ -1,15 +1,13 @@
 import { SectionWrapper } from "../components/SectionWrapper";
 import { SECTIONS } from "@/constants/sections";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 
 export function GuideSection() {
   return (
     <SectionWrapper
       id={SECTIONS.GUIDE}
-      baseBg="bg-[#bbbbbb]"
-      className="bg-[#8e597c]"
+      baseBg="bg-[#ffffff]"
     >
-      <SectionTitle sectionId={SECTIONS.GUIDE} />
+      <h1>Guide</h1>
     </SectionWrapper>
   );
 }

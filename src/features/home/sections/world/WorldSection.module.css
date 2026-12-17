@@ -1,0 +1,117 @@
+.content {
+  min-height: 100%;
+  color: #e4edf2;
+  background: transparent;
+}
+
+.worldBackdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #101b27 0%, #0b141f 53%, #111c26 100%);
+}
+
+.titleBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.titleBackdrop :global(h2) { color: #f1f4f9; }
+
+.viewer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  isolation: isolate;
+  --world-selector-size: clamp(3.5rem, 6cqw, 4.5rem);
+  --world-selector-offset: 5.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 0.7fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 2cqw, 2rem);
+  width: 100%;
+  min-height: 0;
+  padding: clamp(1rem, 3.5cqw, 3rem);
+}
+
+.viewer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -16% -8%;
+  background-color: var(--model-tint, #77a8c4);
+  filter: blur(4.5rem);
+  opacity: 0.16;
+  mask-image: radial-gradient(ellipse at 50% 44%, #000 4%, transparent 68%);
+  transition: background-color 820ms ease;
+  pointer-events: none;
+}
+
+.viewer[data-model="koma"] { --model-tint: #79b952; }
+
+.viewer[data-model="penta"] { --model-tint: #5799e4; }
+
+.viewer[data-model="gasha"] { --model-tint: #e99448; }
+
+.content :global(.world-model-error) {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  color: #ffc0b4;
+  background: rgba(9, 18, 27, 0.96);
+  text-align: center;
+}
+
+.content :global(.world-model-error button) {
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(135, 183, 204, 0.48);
+  color: #e4edf2;
+  background: transparent;
+  cursor: pointer;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.5cqw, 1.25rem);
+  max-width: 34rem;
+  padding-inline-end: clamp(1rem, 2.5cqw, 2.5rem);
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .viewer {
+    display: block;
+    --world-selector-size: clamp(3.5rem, 11cqw, 4.25rem);
+    --world-selector-offset: clamp(3.75rem, 13cqw, 5rem);
+    padding: 0;
+  }
+  .details {
+    position: absolute;
+    inset-inline: 5%;
+    bottom: calc(4% + var(--world-selector-size) + clamp(0.75rem, 2cqw, 1.25rem));
+    width: auto;
+    max-width: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer::before { transition: none; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

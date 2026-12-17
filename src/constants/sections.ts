@@ -15,5 +15,5 @@ export const NAV_ITEMS = [
   { id: SECTIONS.CHARACTERS, label: "CHARACTERS" },
   { id: SECTIONS.WORLD, label: "WORLD" },
   { id: SECTIONS.GAME, label: "GAME" },
-  { id: SECTIONS.GUIDE, label: "GUIDE" },
+  // { id: SECTIONS.GUIDE, label: "GUIDE" },
 ] as const;

@@ -12,21 +12,23 @@ interface CharactersDesktopProps {
 const CHARACTERS = {
   magu: {
     id: "magu",
-    name: "MAGU",
+    name: "マグニフィカ",
     imageSrc: "/images/characters/magu.webp",
     imageAlt: "Magu",
     videoSrc: "/videos/characters/magu.mp4",
     videoPoster: "/images/characters/magu-3d-poster.webp",
-    description: "Character description for Magu.",
+    description:
+      "モノづくり大好きストリーマー。ノリと勢いで様々な物をクラフトする配信と、天真爛漫な姿に魅了されたファンは数知れず。タッグパッチでは、イケイケな攻めの戦い方を得意としている。",
   },
   oshiro: {
     id: "oshiro",
-    name: "OSHIRO",
+    name: "オシロ",
     imageSrc: "/images/characters/oshiro.webp",
     imageAlt: "Oshiro",
     videoSrc: "/videos/characters/oshiro.mp4",
     videoPoster: "/images/characters/oshiro-3d-poster.webp",
-    description: "Character description for Oshiro.",
+    description:
+      "100年後の高度化したインターネットの治安を守るホワイトハッカーストリーマー。おどおどしている見た目とは裏腹に、ハッキングの仕組みや対策手法などの解説が分かりやすく、一部のファンから絶大な支持を得ている。タッグパッチでは、先を読んだテクニカルな戦い方を得意としている。",
   },
 } as const;
 
@@ -54,7 +56,10 @@ export function CharactersDesktop({
           <div className="w-[32%] shrink-0 translate-y-[80px] translate-x-[20px]">
             <DescriptionPanel
               title={magu.name}
+              titleSize="text-[2.5vw]"
               description={magu.description}
+              descriptionSize="text-[1.2vw]"
+              variant="playful"
             />
           </div>
 
@@ -94,6 +99,9 @@ export function CharactersDesktop({
             <DescriptionPanel
               title={oshiro.name}
               description={oshiro.description}
+              variant="playful"
+              titleSize="text-[2.5vw]"
+              descriptionSize="text-[1.2vw]"
             />
           </div>
         </div>

@@ -1,7 +1,6 @@
 import { DescriptionPanel } from "@/components/ui/DescriptionPanel/DescriptionPanel";
 import styles from "@/components/ui/DescriptionPanel/DescriptionPanel.module.css";
 import { MonitorOverlay } from "@/components/ui/MonitorOverlay";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SECTIONS } from "@/constants/sections";
 import { GameBackgroundVideo } from "../components/game/GameBackgroundVideo";
 import { SectionWrapper } from "../components/SectionWrapper";
@@ -18,7 +17,6 @@ export function GameSection() {
   return (
     <SectionWrapper id={SECTIONS.GAME} background={<GameBackgroundVideo />}>
       <MonitorOverlay />
-      <SectionTitle sectionId={SECTIONS.GAME} />
 
       {/* Description */}
       <div

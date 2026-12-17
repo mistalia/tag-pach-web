@@ -1,0 +1,17 @@
+{
+  "gasha": {
+    "source": "public/models/web_gasha.glb",
+    "output": "public/world-points/gasha.f32",
+    "count": 16000
+  },
+  "koma": {
+    "source": "public/models/web_koma.glb",
+    "output": "public/world-points/koma.f32",
+    "count": 12000
+  },
+  "penta": {
+    "source": "public/models/web_penta.glb",
+    "output": "public/world-points/penta.f32",
+    "count": 14000
+  }
+}
